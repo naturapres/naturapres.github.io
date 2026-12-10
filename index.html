@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NATURAPRES</title>
+<script>try{var r=document.documentElement,t=localStorage.getItem('np-theme');if(t==='dark'||t==='light')r.dataset.theme=t;var l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('np-lang');if(l==='en'||l==='ar'){r.lang=l;r.dir=l==='ar'?'rtl':'ltr'}}catch(e){}</script>
 <meta name="claude:search" content="Site vitrine et boutique B2B de NATURAPRES, un conservateur cosmétique végétal en poudre à base de Globularia alypum, de thym et de romarin. On y découvre le produit, sa composition 40/30/30, les résultats de laboratoire et les formats, puis on compose une demande de devis avec panier. Ambiance botanique violette et verte, sachet de 100 g mis en scène, comme une boutique d'ingrédients naturels.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500;600;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion : boutique d'ingrédient naturel, élégante et scientifique, présentée devant un jury
    IDEA l'étiquette d'herbier d'un apothicaire moderne : la plante, sa dose, son lot
@@ -19,15 +20,15 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Figtree,Cairo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Marcellus,Cairo,Georgia,serif;font-weight:400;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0}
 h2{font-size:clamp(30px,3.6vw,46px);color:var(--vio2)}
 h3{font-size:22px}
 img{max-width:100%;height:auto;display:block}
 .band{padding:clamp(48px,6vw,96px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 .lead{font-size:18px;color:var(--mut);max-width:62ch;margin:14px 0 0}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px Figtree,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s,background .15s}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px Figtree,Cairo,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s,background .15s}
 .btn:hover{transform:translateY(-1px)}
 .btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--lav);outline-offset:2px}
 .nowrap{white-space:nowrap}
@@ -41,19 +42,34 @@ img{max-width:100%;height:auto;display:block}
 .nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:none}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
 .brand img{width:46px;height:46px;object-fit:contain;background:#fff;border-radius:50%;padding:2px}
-.brand b{font:400 22px Marcellus,serif;letter-spacing:.04em}
-.links{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.brand b{font:400 22px Marcellus,Cairo,serif;letter-spacing:.04em}
+.links{display:flex;gap:6px;margin-inline-start:auto;flex-wrap:wrap}
 .links a{color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:10px;font-weight:500}
 .links a:hover{background:var(--tint)}
 .cartbtn{background:var(--vio);color:#fff;white-space:nowrap;padding:0 16px}
-.cartbtn span{background:#fff;color:var(--vio);border-radius:999px;min-width:24px;height:24px;display:inline-grid;place-items:center;font-size:13px;padding:0 6px}
-@media(max-width:900px){.links{display:none}.cartbtn{margin-left:auto}}
+.cartbtn #cartCount{background:#fff;color:var(--vio);border-radius:999px;min-width:24px;height:24px;display:inline-grid;place-items:center;font-size:13px;padding:0 6px}
+@media(max-width:900px){.links{display:none}.tools{margin-inline-start:auto}}
 @media(max-width:440px){.brand b{font-size:18px}.brand img{width:38px;height:38px}}
+.tools{display:flex;gap:8px;align-items:center}
+.pill{height:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;font:600 15px Figtree,Cairo,sans-serif;cursor:pointer}
+.sel{position:relative;display:inline-flex}
+.sel select{appearance:none;-webkit-appearance:none;padding-inline:14px 30px}
+.sel::after{content:"";position:absolute;inset-inline-end:13px;top:50%;width:7px;height:7px;border:solid var(--mut);border-width:0 2px 2px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.icon{width:44px;display:grid;place-items:center;padding:0}
+.icon svg{width:20px;height:20px}
+.pill:hover{background:var(--tint)}
+.cartbtn svg{width:18px;height:18px;flex:none}
+@media(max-width:600px){.nav .wrap{gap:8px}.cartbtn .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+@media(max-width:400px){.brand b{display:none}}
+:root[lang=ar] h1,:root[lang=ar] h2,:root[lang=ar] h3{line-height:1.4;letter-spacing:0}
+:root[lang=ar] .hero h1{line-height:1.35}
+svg{direction:ltr}
 </style>
-<nav class="nav" aria-label="Navigation principale"><div class="wrap">
+<nav class="nav" aria-label="Navigation principale" data-i18n-a="aria-label:a0"><div class="wrap">
   <a class="brand" href="#accueil"><img src="img/logo.png" alt="Logo NATURAPRES"><b>NATURAPRES</b></a>
-  <div class="links"><a href="#produit">Produit</a><a href="#formats">Formats &amp; prix</a><a href="#science">Science</a><a href="#procede">Procédé</a><a href="#equipe">Équipe</a></div>
-  <a class="btn cartbtn" href="#commande">Ma demande <span id="cartCount">0</span></a>
+  <div class="links"><a href="#produit" data-i18n="t0">Produit</a><a href="#formats" data-i18n="t1">Formats &amp; prix</a><a href="#science" data-i18n="t2">Science</a><a href="#procede" data-i18n="t3">Procédé</a><a href="#equipe" data-i18n="t4">Équipe</a></div>
+  <div class="tools"><span class="sel"><select class="pill" id="lang" aria-label="Langue"><option value="fr">FR</option><option value="en">EN</option><option value="ar">عربي</option></select></span><button class="pill icon" id="theme" type="button" aria-label="Passer en mode sombre"></button></div>
+  <a class="btn cartbtn" href="#commande"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><span class="lbl" data-i18n="t5">Ma demande</span><span id="cartCount">0</span></a>
 </div></nav>
 
 <style>
@@ -68,7 +84,7 @@ img{max-width:100%;height:auto;display:block}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:34px;max-width:520px}
 .facts div{border-top:1px solid #ffffff44;padding-top:10px;min-width:0}
 @media(max-width:420px){.facts{gap:8px}.facts small{font-size:13px}}
-.facts b{display:block;font:400 clamp(20px,5.4vw,28px) Marcellus,serif;white-space:nowrap}
+.facts b{display:block;font:400 clamp(20px,5.4vw,28px) Marcellus,Cairo,serif;white-space:nowrap}
 .facts small{color:#d7c3df;font-size:14px}
 .stage{position:relative;height:clamp(380px,46vw,600px)}
 .stage svg{position:absolute;inset:0;width:100%;height:100%}
@@ -80,21 +96,21 @@ img{max-width:100%;height:auto;display:block}
 </style>
 <header class="hero" id="accueil"><div class="wrap">
   <div class="txt">
-    <h1>Le conservateur cosmétique végétal, en poudre, né en Algérie</h1>
-    <p>Trois plantes méditerranéennes, <i>Globularia alypum</i>, thym et romarin, réunies dans une poudre fine standardisée à double potentiel antioxydant et antimicrobien, pour les fabricants de crèmes, gels et lotions.</p>
-    <div class="cta"><a class="btn b1" href="#formats">Voir les formats</a><a class="btn b2" href="#fiche">Fiche technique</a></div>
+    <h1 data-i18n="t6">Le conservateur cosmétique végétal, en poudre, né en Algérie</h1>
+    <p data-i18n="t7">Trois plantes méditerranéennes, <i>Globularia alypum</i>, thym et romarin, réunies dans une poudre fine standardisée à double potentiel antioxydant et antimicrobien, pour les fabricants de crèmes, gels et lotions.</p>
+    <div class="cta"><a class="btn b1" href="#formats" data-i18n="t8">Voir les formats</a><a class="btn b2" href="#fiche" data-i18n="t9">Fiche technique</a></div>
     <div class="facts">
-      <div><b>100 g</b><small>sachet hermétique</small></div>
-      <div><b>40/30/30</b><small>formulation de référence</small></div>
-      <div><b class="nowrap">2 200 DA</b><small>prix B2B, année 1</small></div>
+      <div><b data-i18n="t25">100 g</b><small data-i18n="t10">sachet hermétique</small></div>
+      <div><b>40/30/30</b><small data-i18n="t11">formulation de référence</small></div>
+      <div><b class="nowrap" data-i18n="t12">2 200 DA</b><small data-i18n="t13">prix B2B, année 1</small></div>
     </div>
   </div>
   <div class="stage" aria-hidden="true">
     <svg id="sprigs" viewBox="0 0 600 600" preserveAspectRatio="xMidYMax slice"></svg>
     <img src="img/sachet-recto.png" alt="">
-    <div class="tag" style="left:2%;top:16%">40 % Globularia alypum<small>polyphénols</small></div>
-    <div class="tag" style="right:0;top:38%">30 % romarin<small>S. aureus · 22 mm</small></div>
-    <div class="tag" style="left:0;bottom:22%">30 % thym<small>A. niger · 18 mm</small></div>
+    <div class="tag" style="left:2%;top:16%" data-i18n="t14">40 % Globularia alypum<small>polyphénols</small></div>
+    <div class="tag" style="right:0;top:38%" data-i18n="t15">30 % romarin<small>S. aureus · 22 mm</small></div>
+    <div class="tag" style="left:0;bottom:22%" data-i18n="t16">30 % thym<small>A. niger · 18 mm</small></div>
   </div>
 </div></header>
 
@@ -112,18 +128,18 @@ img{max-width:100%;height:auto;display:block}
 </style>
 <section class="band prod" id="produit"><div class="wrap">
   <div>
-    <h2>Une poudre, trois plantes complémentaires</h2>
-    <p class="lead">Chaque plante apporte son profil phytochimique. Testées seules puis en mélange, elles ont donné la formulation de référence 40/30/30, retenue pour son meilleur équilibre entre activité antioxydante et spectre antimicrobien.</p>
-    <div class="mix" role="img" aria-label="Composition : 40 % Globularia alypum, 30 % thym, 30 % romarin">
+    <h2 data-i18n="t17">Une poudre, trois plantes complémentaires</h2>
+    <p class="lead" data-i18n="t18">Chaque plante apporte son profil phytochimique. Testées seules puis en mélange, elles ont donné la formulation de référence 40/30/30, retenue pour son meilleur équilibre entre activité antioxydante et spectre antimicrobien.</p>
+    <div class="mix" role="img" aria-label="Composition : 40 % Globularia alypum, 30 % thym, 30 % romarin" data-i18n-a="aria-label:a1">
       <div style="flex:40;background:#6b2a7a">40 %</div><div style="flex:30;background:#3d5a1c">30 %</div><div style="flex:30;background:#8a63a8">30 %</div>
     </div>
     <div class="legend">
-      <article><i class="dot" style="background:#6b2a7a"></i><div><h3><i>Globularia alypum</i> L.</h3><p>Riche en composés phénoliques et flavonoïdes : 49,43 mg EAG/g de matière sèche.</p></div></article>
-      <article><i class="dot" style="background:#3d5a1c"></i><div><h3>Thym, <i>Thymus vulgaris</i> L.</h3><p>Constituants phénoliques et terpéniques ; la plus forte zone d'inhibition sur <i>Aspergillus niger</i>.</p></div></article>
-      <article><i class="dot" style="background:#8a63a8"></i><div><h3>Romarin, <i>Salvia rosmarinus</i></h3><p>Acides rosmarinique et carnosique ; la meilleure activité sur <i>Staphylococcus aureus</i>.</p></div></article>
+      <article><i class="dot" style="background:#6b2a7a"></i><div><h3 data-i18n="t24"><i>Globularia alypum</i> L.</h3><p data-i18n="t19">Riche en composés phénoliques et flavonoïdes : 49,43 mg EAG/g de matière sèche.</p></div></article>
+      <article><i class="dot" style="background:#3d5a1c"></i><div><h3 data-i18n="t20">Thym, <i>Thymus vulgaris</i> L.</h3><p data-i18n="t21">Constituants phénoliques et terpéniques ; la plus forte zone d'inhibition sur <i>Aspergillus niger</i>.</p></div></article>
+      <article><i class="dot" style="background:#8a63a8"></i><div><h3 data-i18n="t22">Romarin, <i>Salvia rosmarinus</i></h3><p data-i18n="t23">Acides rosmarinique et carnosique ; la meilleure activité sur <i>Staphylococcus aureus</i>.</p></div></article>
     </div>
   </div>
-  <div class="photo"><img src="img/plantes.jpg" alt="Globularia alypum, thym et romarin en fleurs" width="1000" height="667"></div>
+  <div class="photo"><img src="img/plantes.jpg" alt="Globularia alypum, thym et romarin en fleurs" data-i18n-a="alt:a2" width="1000" height="667"></div>
 </div></section>
 
 <style>
@@ -135,56 +151,56 @@ img{max-width:100%;height:auto;display:block}
 .card .pic{height:150px;border-radius:14px;background:linear-gradient(160deg,#f3e9f7,#e3d3ec);display:grid;place-items:center;overflow:hidden}
 .card .pic img{height:140px;width:auto}
 .card .pic svg{width:110px;height:110px}
-.price{font:400 30px Marcellus,serif;color:var(--vio2);white-space:nowrap}
-.price small{font:500 14px Figtree,sans-serif;color:var(--mut)}
+.price{font:400 30px Marcellus,Cairo,serif;color:var(--vio2);white-space:nowrap}
+.price small{font:500 14px Figtree,Cairo,sans-serif;color:var(--mut)}
 .badge{align-self:flex-start;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:#e8f1dc;color:#2f4715}
 .badge.soon{background:#efe6f3;color:#5b2468}
-.card ul{margin:0;padding-left:18px;color:var(--mut)}
+.card ul{margin:0;padding-inline-start:18px;color:var(--mut)}
 .qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px;overflow:hidden;height:48px}
 .qty button{width:46px;height:100%;border:0;background:transparent;color:var(--ink);font-size:22px;cursor:pointer}
-.qty input{width:56px;text-align:center;border:0;background:transparent;color:var(--ink);font:600 16px Figtree,sans-serif}
+.qty input{width:56px;text-align:center;border:0;background:transparent;color:var(--ink);font:600 16px Figtree,Cairo,sans-serif}
 .add{background:var(--vio);color:#fff;flex:1;justify-content:center}
 .row{display:flex;gap:10px;align-items:center;margin-top:auto}
 .ghost{border-color:var(--vio2);color:var(--vio2);background:transparent;justify-content:center;margin-top:auto}
 .note{font-size:14px;color:var(--mut);margin-top:18px}
 </style>
 <section class="band shop" id="formats"><div class="wrap">
-  <div class="head"><div><h2>Formats et prix</h2><p class="lead">Vente directe aux laboratoires, PME cosmétiques, marques naturelles et artisans professionnels, avec livraison nationale.</p></div></div>
+  <div class="head"><div><h2 data-i18n="t27">Formats et prix</h2><p class="lead" data-i18n="t28">Vente directe aux laboratoires, PME cosmétiques, marques naturelles et artisans professionnels, avec livraison nationale.</p></div></div>
   <div class="grid4">
     <article class="card main">
-      <div class="pic"><img src="img/sachet-recto.png" alt="Sachet NATURAPRES 100 g"></div>
-      <span class="badge">Disponible</span>
-      <h3>Sachet professionnel 100 g</h3>
-      <div class="price">2 200 DA <small>/ sachet</small></div>
-      <ul><li>Sachet multicouche barrière, hermétique</li><li>Fiche technique et certificat de lot</li><li>Stockage &lt; 25 °C, à l'abri de la lumière</li></ul>
-      <div class="row"><div class="qty"><button type="button" id="minus" aria-label="Retirer un sachet">−</button><input id="q100" type="number" min="1" max="999" value="5" aria-label="Nombre de sachets"><button type="button" id="plus" aria-label="Ajouter un sachet">+</button></div><button class="btn add" id="add100" type="button">Ajouter</button></div>
+      <div class="pic"><img src="img/sachet-recto.png" alt="Sachet NATURAPRES 100 g" data-i18n-a="alt:a3"></div>
+      <span class="badge" data-i18n="t29">Disponible</span>
+      <h3 data-i18n="t30">Sachet professionnel 100 g</h3>
+      <div class="price" data-i18n="t31">2 200 DA <small>/ sachet</small></div>
+      <ul><li data-i18n="t32">Sachet multicouche barrière, hermétique</li><li data-i18n="t33">Fiche technique et certificat de lot</li><li data-i18n="t34">Stockage &lt; 25 °C, à l'abri de la lumière</li></ul>
+      <div class="row"><div class="qty"><button type="button" id="minus" aria-label="Retirer un sachet" data-i18n-a="aria-label:a4">−</button><input id="q100" type="number" min="1" max="999" value="5" aria-label="Nombre de sachets" data-i18n-a="aria-label:a5"><button type="button" id="plus" aria-label="Ajouter un sachet" data-i18n-a="aria-label:a6">+</button></div><button class="btn add" id="add100" type="button" data-i18n="t35">Ajouter</button></div>
     </article>
     <article class="card">
       <div class="pic"><svg viewBox="0 0 100 100"><rect x="34" y="20" width="32" height="62" rx="8" fill="#fff" stroke="#6b2a7a" stroke-width="3"/><rect x="34" y="58" width="32" height="24" rx="6" fill="#4a1856"/><circle cx="50" cy="40" r="7" fill="#a57cc4"/></svg></div>
-      <span class="badge">Pour les formulateurs</span>
-      <h3>Échantillon d'essai</h3>
-      <div class="price">Sur demande</div>
-      <ul><li>Pour tester l'incorporation en crème ou gel</li><li>Accompagnement technique par l'équipe R&amp;D</li></ul>
-      <button class="btn ghost" type="button" data-add="ech">Demander un échantillon</button>
+      <span class="badge" data-i18n="t36">Pour les formulateurs</span>
+      <h3 data-i18n="t37">Échantillon d'essai</h3>
+      <div class="price" data-i18n="t38">Sur demande</div>
+      <ul><li data-i18n="t39">Pour tester l'incorporation en crème ou gel</li><li data-i18n="t40">Accompagnement technique par l'équipe R&amp;D</li></ul>
+      <button class="btn ghost" type="button" data-add="ech" data-i18n="t41">Demander un échantillon</button>
     </article>
     <article class="card">
       <div class="pic"><svg viewBox="0 0 100 100"><rect x="18" y="26" width="30" height="56" rx="6" fill="#fff" stroke="#6b2a7a" stroke-width="3"/><rect x="52" y="14" width="32" height="68" rx="6" fill="#fff" stroke="#3d5a1c" stroke-width="3"/><text x="33" y="60" font-size="11" text-anchor="middle" fill="#4a1856">500 g</text><text x="68" y="54" font-size="11" text-anchor="middle" fill="#3d5a1c">1 kg</text></svg></div>
-      <span class="badge soon">Prochainement</span>
-      <h3>Formats industriels 500 g et 1 kg</h3>
-      <div class="price">Sur devis</div>
-      <ul><li>Prévus avec la production semi-industrielle</li><li>Pour les unités de fabrication à fort volume</li></ul>
-      <button class="btn ghost" type="button" data-add="ind">Être informé</button>
+      <span class="badge soon" data-i18n="t42">Prochainement</span>
+      <h3 data-i18n="t43">Formats industriels 500 g et 1 kg</h3>
+      <div class="price" data-i18n="t44">Sur devis</div>
+      <ul><li data-i18n="t45">Prévus avec la production semi-industrielle</li><li data-i18n="t46">Pour les unités de fabrication à fort volume</li></ul>
+      <button class="btn ghost" type="button" data-add="ind" data-i18n="t47">Être informé</button>
     </article>
     <article class="card">
       <div class="pic"><svg viewBox="0 0 100 100"><path d="M50 82V40" stroke="#3d5a1c" stroke-width="3"/><path d="M50 60c-14-2-20-12-20-22 12 0 20 8 20 22zM50 52c12-2 18-10 18-20-10 0-18 8-18 20z" fill="#5e7f2e"/><circle cx="50" cy="32" r="10" fill="#8a63a8"/></svg></div>
-      <span class="badge soon">Sur mesure</span>
-      <h3>Formule personnalisée</h3>
-      <div class="price">Sur devis</div>
-      <ul><li>Proportions adaptées à votre base cosmétique</li><li>Développement avec nos partenaires laboratoires</li></ul>
-      <button class="btn ghost" type="button" data-add="mes">Discuter de mon projet</button>
+      <span class="badge soon" data-i18n="t48">Sur mesure</span>
+      <h3 data-i18n="t49">Formule personnalisée</h3>
+      <div class="price" data-i18n="t44">Sur devis</div>
+      <ul><li data-i18n="t50">Proportions adaptées à votre base cosmétique</li><li data-i18n="t51">Développement avec nos partenaires laboratoires</li></ul>
+      <button class="btn ghost" type="button" data-add="mes" data-i18n="t52">Discuter de mon projet</button>
     </article>
   </div>
-  <p class="note">Évolution prévue du prix du sachet de 100 g : 2 200 DA en année 1, 2 300 DA en année 2, 2 400 DA en année 3.</p>
+  <p class="note" data-i18n="t53">Évolution prévue du prix du sachet de 100 g : 2 200 DA en année 1, 2 300 DA en année 2, 2 400 DA en année 3.</p>
 </div></section>
 
 <style>
@@ -195,7 +211,7 @@ img{max-width:100%;height:auto;display:block}
 .vals span{color:var(--mut);font-size:15.5px}
 .tbl{overflow-x:auto;border:1px solid var(--line);border-radius:18px}
 table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th,td{padding:12px 14px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}
 thead th{background:var(--vio);color:#fff;font-weight:600}
 td.us,th.us{background:color-mix(in srgb,var(--leaf) 14%,var(--card));font-weight:600}
 thead th.us{background:#3d5a1c;color:#fff}
@@ -205,23 +221,23 @@ tbody tr:last-child td{border-bottom:0}
 </style>
 <section class="band why"><div class="wrap">
   <div>
-    <h2>Pourquoi choisir NATURAPRES</h2>
-    <p class="lead">Une alternative locale aux conservateurs importés, payée en dinars, avec une équipe scientifique joignable.</p>
+    <h2 data-i18n="t54">Pourquoi choisir NATURAPRES</h2>
+    <p class="lead" data-i18n="t55">Une alternative locale aux conservateurs importés, payée en dinars, avec une équipe scientifique joignable.</p>
     <div class="vals">
-      <div><b>Double action</b><span>Potentiel antioxydant et antimicrobien dans un seul ingrédient.</span></div>
-      <div><b>Stable et sec</b><span>La poudre limite la dégradation liée à l'eau et voyage facilement.</span></div>
-      <div><b>Facile à doser</b><span>Se pèse et s'incorpore selon les quantités de votre formule.</span></div>
-      <div><b>Local et traçable</b><span>Plantes algériennes identifiées, lots numérotés et contrôlés.</span></div>
+      <div><b data-i18n="t56">Double action</b><span data-i18n="t57">Potentiel antioxydant et antimicrobien dans un seul ingrédient.</span></div>
+      <div><b data-i18n="t58">Stable et sec</b><span data-i18n="t59">La poudre limite la dégradation liée à l'eau et voyage facilement.</span></div>
+      <div><b data-i18n="t60">Facile à doser</b><span data-i18n="t61">Se pèse et s'incorpore selon les quantités de votre formule.</span></div>
+      <div><b data-i18n="t62">Local et traçable</b><span data-i18n="t63">Plantes algériennes identifiées, lots numérotés et contrôlés.</span></div>
     </div>
   </div>
   <div class="tbl"><table>
-    <thead><tr><th>Critère</th><th>Synthétiques</th><th>Naturels importés</th><th>Extraits artisanaux</th><th class="us">NATURAPRES</th></tr></thead>
+    <thead><tr><th data-i18n="t64">Critère</th><th data-i18n="t65">Synthétiques</th><th data-i18n="t66">Naturels importés</th><th data-i18n="t67">Extraits artisanaux</th><th class="us">NATURAPRES</th></tr></thead>
     <tbody>
-      <tr><td><b>Naturalité</b></td><td>Synthèse (controversée)</td><td>Naturelle / identique nature</td><td>Végétale non standardisée</td><td class="us">100 % végétale locale</td></tr>
-      <tr><td><b>Coût et devise</b></td><td>Faible (importé)</td><td>Élevé (devises)</td><td>Modéré (local)</td><td class="us">Compétitif (en DA)</td></tr>
-      <tr><td><b>Stabilité</b></td><td>Très élevée</td><td>Élevée</td><td>Faible (eau, oxydation)</td><td class="us">Élevée (poudre sèche)</td></tr>
-      <tr><td><b>Double action</b></td><td>Non</td><td>Rarement</td><td>Variable, non mesurée</td><td class="us">Antioxydant + antimicrobien</td></tr>
-      <tr><td><b>Support local</b></td><td>Limité</td><td>Faible / inexistant</td><td>Inexistant</td><td class="us">Direct (équipe R&amp;D UBMA)</td></tr>
+      <tr><td><b data-i18n="t68">Naturalité</b></td><td data-i18n="t69">Synthèse (controversée)</td><td data-i18n="t70">Naturelle / identique nature</td><td data-i18n="t71">Végétale non standardisée</td><td class="us" data-i18n="t72">100 % végétale locale</td></tr>
+      <tr><td><b data-i18n="t73">Coût et devise</b></td><td data-i18n="t74">Faible (importé)</td><td data-i18n="t75">Élevé (devises)</td><td data-i18n="t76">Modéré (local)</td><td class="us" data-i18n="t77">Compétitif (en DA)</td></tr>
+      <tr><td><b data-i18n="t78">Stabilité</b></td><td data-i18n="t79">Très élevée</td><td data-i18n="t80">Élevée</td><td data-i18n="t81">Faible (eau, oxydation)</td><td class="us" data-i18n="t82">Élevée (poudre sèche)</td></tr>
+      <tr><td><b data-i18n="t56">Double action</b></td><td data-i18n="t83">Non</td><td data-i18n="t84">Rarement</td><td data-i18n="t85">Variable, non mesurée</td><td class="us" data-i18n="t86">Antioxydant + antimicrobien</td></tr>
+      <tr><td><b data-i18n="t87">Support local</b></td><td data-i18n="t88">Limité</td><td data-i18n="t89">Faible / inexistant</td><td data-i18n="t90">Inexistant</td><td class="us" data-i18n="t91">Direct (équipe R&amp;D UBMA)</td></tr>
     </tbody>
   </table></div>
 </div></section>
@@ -242,11 +258,11 @@ tbody tr:last-child td{border-bottom:0}
 .bars{display:grid;gap:4px}
 .bar{display:grid;grid-template-columns:minmax(0,1fr) 3.2em;gap:8px;align-items:center;font-size:13px}
 .bar div{height:10px;border-radius:5px}
-.bar span{color:#e8dbee;white-space:nowrap;text-align:right}
+.bar span{color:#e8dbee;white-space:nowrap;text-align:end}
 .stats{display:grid;gap:14px}
 .stat{background:#2a1131;border-radius:18px;padding:18px 20px}
-.stat b{font:400 clamp(30px,3.4vw,40px) Marcellus,serif;color:#fff;white-space:nowrap}
-.stat b small{font:500 15px Figtree,sans-serif;color:#c9a9d8}
+.stat b{font:400 clamp(30px,3.4vw,40px) Marcellus,Cairo,serif;color:#fff;white-space:nowrap}
+.stat b small{font:500 15px Figtree,Cairo,sans-serif;color:#c9a9d8}
 .stat p{margin:4px 0 0;color:#cdb9d4;font-size:15px}
 .labs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .labs img{border-radius:14px;height:180px;width:100%;object-fit:cover}
@@ -259,40 +275,40 @@ tbody tr:last-child td{border-bottom:0}
 @media(max-width:520px){.strain{grid-template-columns:1fr}}
 </style>
 <section class="band sci" id="science"><div class="wrap">
-  <h2>La science derrière la poudre</h2>
-  <p class="lead">Travaux menés au Département de biochimie de l'UBMA : criblage phytochimique, dosage des polyphénols, test DPPH et activité antimicrobienne sur cinq souches de référence.</p>
+  <h2 data-i18n="t92">La science derrière la poudre</h2>
+  <p class="lead" data-i18n="t93">Travaux menés au Département de biochimie de l'UBMA : criblage phytochimique, dosage des polyphénols, test DPPH et activité antimicrobienne sur cinq souches de référence.</p>
   <div class="top">
     <div class="chart">
-      <h3>Trois plantes, trois profils complémentaires</h3>
-      <p class="sub">Diamètre des zones d'inhibition (mm) des extraits sur cinq micro-organismes</p>
-      <div class="keys"><span><i style="background:#c79bd6"></i>X1 Globularia</span><span><i style="background:#9cc56a"></i>X2 Romarin</span><span><i style="background:#f0c674"></i>X3 Thym</span></div>
+      <h3 data-i18n="t94">Trois plantes, trois profils complémentaires</h3>
+      <p class="sub" data-i18n="t95">Diamètre des zones d'inhibition (mm) des extraits sur cinq micro-organismes</p>
+      <div class="keys"><span><i style="background:#c79bd6"></i>X1 Globularia</span><span data-i18n="t96"><i style="background:#9cc56a"></i>X2 Romarin</span><span data-i18n="t97"><i style="background:#f0c674"></i>X3 Thym</span></div>
       <div id="dzi"></div>
     </div>
     <div class="stats">
-      <div class="stat"><b>49,43 <small>mg EAG/g MS</small></b><p>Polyphénols totaux de <i>Globularia alypum</i> (Folin-Ciocalteu)</p></div>
-      <div class="stat"><b>0,828 <small>mg/mL</small></b><p>CI50 DPPH de l'extrait méthanolique de <i>G. alypum</i>, contre 1,151 mg/mL pour l'extrait aqueux</p></div>
-      <div class="labs"><img src="img/extraits.jpg" alt="Extraits hydroalcooliques X1, X2 et X3"><img src="img/dpph.jpg" alt="Test DPPH à différentes concentrations"></div>
+      <div class="stat"><b data-i18n="t98">49,43 <small>mg EAG/g MS</small></b><p data-i18n="t99">Polyphénols totaux de <i>Globularia alypum</i> (Folin-Ciocalteu)</p></div>
+      <div class="stat"><b data-i18n="t100">0,828 <small>mg/mL</small></b><p data-i18n="t101">CI50 DPPH de l'extrait méthanolique de <i>G. alypum</i>, contre 1,151 mg/mL pour l'extrait aqueux</p></div>
+      <div class="labs"><img src="img/extraits.jpg" alt="Extraits hydroalcooliques X1, X2 et X3" data-i18n-a="alt:a7"><img src="img/dpph.jpg" alt="Test DPPH à différentes concentrations" data-i18n-a="alt:a8"></div>
     </div>
   </div>
   <div class="status">
-    <div class="ok"><b>Formulation 40/30/30</b>Retenue après comparaison de deux mélanges</div>
-    <div class="ok"><b>Activités des extraits</b>Antioxydante et antimicrobienne mesurées</div>
-    <div class="todo"><b>Stabilité et compatibilité</b>Essais en crème, gel et lotion à venir</div>
-    <div class="todo"><b>Challenge test ISO 11930</b>À réaliser en laboratoire agréé avant toute allégation</div>
+    <div class="ok" data-i18n="t102"><b>Formulation 40/30/30</b>Retenue après comparaison de deux mélanges</div>
+    <div class="ok" data-i18n="t103"><b>Activités des extraits</b>Antioxydante et antimicrobienne mesurées</div>
+    <div class="todo" data-i18n="t104"><b>Stabilité et compatibilité</b>Essais en crème, gel et lotion à venir</div>
+    <div class="todo" data-i18n="t105"><b>Challenge test ISO 11930</b>À réaliser en laboratoire agréé avant toute allégation</div>
   </div>
 </div></section>
 
 <style>
 .flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:34px;counter-reset:s}
 .flow div{position:relative;background:var(--tint);border-radius:18px;padding:18px 16px 16px;font-weight:600;font-size:15.5px;counter-increment:s}
-.flow div::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--vio);color:#fff;font:400 17px Marcellus,serif;margin-bottom:10px}
+.flow div::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--vio);color:#fff;font:400 17px Marcellus,Cairo,serif;margin-bottom:10px}
 .flow div.x::before{background:#3d5a1c}
 .flow small{display:block;font-weight:400;color:var(--mut);font-size:14px;margin-top:4px}
 @media(max-width:900px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section class="band" id="procede"><div class="wrap">
-  <h2>De la plante au sachet, en dix étapes</h2>
-  <p class="lead">Un procédé pilote contrôlé, avec traçabilité des lots, maîtrise de l'humidité, de la granulométrie et contrôle microbiologique.</p>
+  <h2 data-i18n="t106">De la plante au sachet, en dix étapes</h2>
+  <p class="lead" data-i18n="t107">Un procédé pilote contrôlé, avec traçabilité des lots, maîtrise de l'humidité, de la granulométrie et contrôle microbiologique.</p>
   <div class="flow" id="flow"></div>
 </div></section>
 
@@ -302,24 +318,24 @@ tbody tr:last-child td{border-bottom:0}
 .ft img{filter:drop-shadow(0 24px 30px #4a185640)}
 dl{margin:24px 0 0;display:grid;grid-template-columns:max-content minmax(0,1fr);border-top:1px solid var(--line)}
 dt,dd{margin:0;padding:12px 0;border-bottom:1px solid var(--line)}
-dt{font-weight:600;padding-right:20px;color:var(--vio2)}
+dt{font-weight:600;padding-inline-end:20px;color:var(--vio2)}
 dd{color:var(--ink)}
 @media(max-width:780px){.ft .wrap{grid-template-columns:1fr}}
 @media(max-width:480px){dl{grid-template-columns:1fr}dt{border-bottom:0;padding-bottom:0}}
 </style>
 <section class="band ft" id="fiche"><div class="wrap">
-  <img src="img/sachet.png" alt="Sachet NATURAPRES 100 g, recto et verso" width="1100" height="772">
+  <img src="img/sachet.png" alt="Sachet NATURAPRES 100 g, recto et verso" data-i18n-a="alt:a9" width="1100" height="772">
   <div>
-    <h2>Fiche technique</h2>
+    <h2 data-i18n="t9">Fiche technique</h2>
     <dl>
-      <dt>Nature</dt><dd>Ingrédient cosmétique 100 % végétal à potentiel conservateur et antioxydant</dd>
-      <dt>Composition</dt><dd>40 % <i>Globularia alypum</i> L. · 30 % <i>Thymus vulgaris</i> L. · 30 % <i>Salvia rosmarinus</i></dd>
-      <dt>INCI indicatif</dt><dd>Globularia Alypum Leaf Extract, Thymus Vulgaris Extract, Rosmarinus Officinalis Leaf Extract</dd>
-      <dt>Aspect</dt><dd>Poudre fine homogène, vert-brun clair à beige, odeur aromatique légère</dd>
-      <dt>Conditionnement</dt><dd>Sachet multicouche hermétique barrière de 100 g</dd>
-      <dt>Stockage</dt><dd>Moins de 25 °C, à l'abri de la lumière et de l'humidité</dd>
-      <dt>Contrôles par lot</dt><dd>Humidité, granulométrie, pH, polyphénols totaux, microbiologie (ISO 17516)</dd>
-      <dt>Utilisation</dt><dd>Dose d'incorporation à définir selon votre base, avec notre accompagnement technique</dd>
+      <dt data-i18n="t108">Nature</dt><dd data-i18n="t109">Ingrédient cosmétique 100 % végétal à potentiel conservateur et antioxydant</dd>
+      <dt data-i18n="t110">Composition</dt><dd data-i18n="t26">40 % <i>Globularia alypum</i> L. · 30 % <i>Thymus vulgaris</i> L. · 30 % <i>Salvia rosmarinus</i></dd>
+      <dt data-i18n="t111">INCI indicatif</dt><dd>Globularia Alypum Leaf Extract, Thymus Vulgaris Extract, Rosmarinus Officinalis Leaf Extract</dd>
+      <dt data-i18n="t112">Aspect</dt><dd data-i18n="t113">Poudre fine homogène, vert-brun clair à beige, odeur aromatique légère</dd>
+      <dt data-i18n="t114">Conditionnement</dt><dd data-i18n="t115">Sachet multicouche hermétique barrière de 100 g</dd>
+      <dt data-i18n="t116">Stockage</dt><dd data-i18n="t117">Moins de 25 °C, à l'abri de la lumière et de l'humidité</dd>
+      <dt data-i18n="t118">Contrôles par lot</dt><dd data-i18n="t119">Humidité, granulométrie, pH, polyphénols totaux, microbiologie (ISO 17516)</dd>
+      <dt data-i18n="t120">Utilisation</dt><dd data-i18n="t121">Dose d'incorporation à définir selon votre base, avec notre accompagnement technique</dd>
     </dl>
   </div>
 </div></section>
@@ -331,12 +347,12 @@ dd{color:var(--ink)}
 .who .pr{font-size:13px;font-weight:600;color:var(--leaf)}
 </style>
 <section class="band who"><div class="wrap">
-  <h2>Pour qui</h2>
+  <h2 data-i18n="t122">Pour qui</h2>
   <div class="grid4">
-    <article class="card"><span class="pr">Priorité au lancement</span><h3>Marques naturelles</h3><p>Startups « Clean Beauty » qui veulent une allégation végétale, des plantes algériennes et la traçabilité.</p></article>
-    <article class="card"><span class="pr">Cœur de cible</span><h3>PME cosmétiques</h3><p>Unités de crèmes, shampoings et lotions qui cherchent à remplacer l'import et à payer en dinars.</p></article>
-    <article class="card"><span class="pr">Prescripteurs</span><h3>Laboratoires de formulation</h3><p>Structures R&amp;D qui demandent des données (DPPH, CMI, ISO 11930) et des fiches techniques.</p></article>
-    <article class="card"><span class="pr">Volume rapide</span><h3>Artisans professionnels</h3><p>Ateliers agréés de savonnerie et de soins naturels : format 100 g accessible et dosage simple.</p></article>
+    <article class="card"><span class="pr" data-i18n="t123">Priorité au lancement</span><h3 data-i18n="t124">Marques naturelles</h3><p data-i18n="t125">Startups « Clean Beauty » qui veulent une allégation végétale, des plantes algériennes et la traçabilité.</p></article>
+    <article class="card"><span class="pr" data-i18n="t126">Cœur de cible</span><h3 data-i18n="t127">PME cosmétiques</h3><p data-i18n="t128">Unités de crèmes, shampoings et lotions qui cherchent à remplacer l'import et à payer en dinars.</p></article>
+    <article class="card"><span class="pr" data-i18n="t129">Prescripteurs</span><h3 data-i18n="t130">Laboratoires de formulation</h3><p data-i18n="t131">Structures R&amp;D qui demandent des données (DPPH, CMI, ISO 11930) et des fiches techniques.</p></article>
+    <article class="card"><span class="pr" data-i18n="t132">Volume rapide</span><h3 data-i18n="t133">Artisans professionnels</h3><p data-i18n="t134">Ateliers agréés de savonnerie et de soins naturels : format 100 g accessible et dosage simple.</p></article>
   </div>
 </div></section>
 
@@ -348,10 +364,10 @@ dd{color:var(--ink)}
 form{background:var(--card);color:var(--ink);border-radius:24px;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 label{display:grid;gap:6px;font-weight:600;font-size:15px}
 label.full{grid-column:1/-1}
-input,select,textarea{font:16px Figtree,sans-serif;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-height:48px}
+input,select,textarea{font:16px Figtree,Cairo,sans-serif;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-height:48px}
 textarea{min-height:96px;resize:vertical}
 .submit{grid-column:1/-1;background:var(--vio);color:#fff;justify-content:center}
-.err{grid-column:1/-1;color:#b3261e;font-weight:600;margin:0;min-height:1em}
+.err{grid-column:1/-1;color:light-dark(#b3261e,#ff9b8f);font-weight:600;margin:0;min-height:1em}
 .sum{background:#ffffff14;border:1px solid #ffffff2a;border-radius:24px;padding:24px;position:sticky;top:90px}
 .sum h3{font-size:22px;margin-bottom:12px}
 .line{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #ffffff22}
@@ -360,32 +376,32 @@ textarea{min-height:96px;resize:vertical}
 .line button{border:0;background:#ffffff1f;color:#fff;border-radius:8px;width:34px;height:34px;cursor:pointer;font-size:18px}
 .empty{color:#d9c6e2;margin:6px 0}
 .total{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px}
-.total b{font:400 30px Marcellus,serif;white-space:nowrap}
+.total b{font:400 30px Marcellus,Cairo,serif;white-space:nowrap}
 .small{font-size:13.5px;color:#d9c6e2;margin-top:10px}
 .ok-msg{grid-column:1/-1;background:#e8f1dc;color:#22350e;border-radius:16px;padding:16px 18px}
 @media(max-width:860px){.order .wrap>.cols{grid-template-columns:1fr}.sum{position:static}}
 @media(max-width:520px){form{grid-template-columns:1fr}}
 </style>
 <section class="band order" id="commande"><div class="wrap">
-  <h2>Composer ma demande de devis</h2>
-  <p class="lead">Ajoutez vos sachets ou une demande d'échantillon, puis laissez vos coordonnées : l'équipe vous recontacte avec un devis et un conseil d'incorporation.</p>
+  <h2 data-i18n="t135">Composer ma demande de devis</h2>
+  <p class="lead" data-i18n="t136">Ajoutez vos sachets ou une demande d'échantillon, puis laissez vos coordonnées : l'équipe vous recontacte avec un devis et un conseil d'incorporation.</p>
   <div class="cols">
     <form id="form" novalidate>
-      <label>Nom et prénom<input id="f-nom" autocomplete="name" required></label>
-      <label>Société<input id="f-soc" autocomplete="organization" required></label>
-      <label>Type d'activité<select id="f-type"><option>Marque naturelle / phytocosmétique</option><option>PME cosmétique</option><option>Laboratoire de formulation</option><option>Artisan cosmétique professionnel</option><option>Autre</option></select></label>
-      <label>Wilaya<input id="f-wil" placeholder="Annaba" autocomplete="address-level1"></label>
-      <label>E-mail<input id="f-mail" type="email" autocomplete="email" required></label>
-      <label>Téléphone<input id="f-tel" type="tel" autocomplete="tel"></label>
-      <label class="full">Votre produit ou votre besoin<textarea id="f-msg" placeholder="Ex. : crème hydratante en émulsion, 20 kg par mois"></textarea></label>
+      <label><span data-i18n="t137">Nom et prénom</span><input id="f-nom" autocomplete="name" required></label>
+      <label><span data-i18n="t138">Société</span><input id="f-soc" autocomplete="organization" required></label>
+      <label><span data-i18n="t139">Type d'activité</span><select id="f-type"><option data-i18n="t140">Marque naturelle / phytocosmétique</option><option data-i18n="t141">PME cosmétique</option><option data-i18n="t142">Laboratoire de formulation</option><option data-i18n="t143">Artisan cosmétique professionnel</option><option data-i18n="t144">Autre</option></select></label>
+      <label><span data-i18n="t145">Wilaya</span><input id="f-wil" placeholder="Annaba" data-i18n-a="placeholder:a10" autocomplete="address-level1"></label>
+      <label><span data-i18n="t146">E-mail</span><input id="f-mail" type="email" autocomplete="email" required></label>
+      <label><span data-i18n="t147">Téléphone</span><input id="f-tel" type="tel" autocomplete="tel"></label>
+      <label class="full"><span data-i18n="t148">Votre produit ou votre besoin</span><textarea id="f-msg" placeholder="Ex. : crème hydratante en émulsion, 20 kg par mois" data-i18n-a="placeholder:a11"></textarea></label>
       <p class="err" id="err" role="alert"></p>
-      <button class="btn submit" type="submit">Envoyer ma demande</button>
+      <button class="btn submit" type="submit" data-i18n="t149">Envoyer ma demande</button>
     </form>
     <aside class="sum" aria-live="polite">
-      <h3>Récapitulatif</h3>
+      <h3 data-i18n="t150">Récapitulatif</h3>
       <div id="lines"></div>
-      <div class="total"><span>Total estimé</span><b id="tot">0 DA</b></div>
-      <p class="small">Prix B2B de l'année 1 ; les formats sur devis sont chiffrés par l'équipe. Démonstration : aucune demande n'est transmise depuis cette page.</p>
+      <div class="total"><span data-i18n="t151">Total estimé</span><b id="tot">0 DA</b></div>
+      <p class="small" data-i18n="t152">Prix B2B de l'année 1 ; les formats sur devis sont chiffrés par l'équipe. Démonstration : aucune demande n'est transmise depuis cette page.</p>
     </aside>
   </div>
 </div></section>
@@ -396,26 +412,26 @@ textarea{min-height:96px;resize:vertical}
 .person{background:var(--tint);border-radius:18px;padding:16px 18px}
 .person b{display:block;font-size:17px}
 .person span{color:var(--mut);font-size:15px}
-.ini{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--vio);color:#fff;font:400 18px Marcellus,serif;margin-bottom:10px}
+.ini{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--vio);color:#fff;font:400 18px Marcellus,Cairo,serif;margin-bottom:10px}
 @media(max-width:780px){.team .wrap{grid-template-columns:1fr}}
 @media(max-width:440px){.people{grid-template-columns:1fr}}
 </style>
 <section class="band team" id="equipe"><div class="wrap">
   <div>
-    <h2>Une startup issue de l'université</h2>
-    <p class="lead">NATURAPRES est né à l'Université Badji Mokhtar – Annaba, dans le cadre du dispositif « Un Diplôme – Une Startup » (Arrêté ministériel n° 1275), et se développe au sein de l'incubateur universitaire, à côté des laboratoires de biochimie.</p>
+    <h2 data-i18n="t153">Une startup issue de l'université</h2>
+    <p class="lead" data-i18n="t154">NATURAPRES est né à l'Université Badji Mokhtar – Annaba, dans le cadre du dispositif « Un Diplôme – Une Startup » (Arrêté ministériel n° 1275), et se développe au sein de l'incubateur universitaire, à côté des laboratoires de biochimie.</p>
     <div class="people">
-      <div class="person"><div class="ini">CB</div><b>Chaima Benotmane</b><span>Co-fondatrice, Master 2 Biochimie appliquée</span></div>
-      <div class="person"><div class="ini">SH</div><b>Soundous Hamida</b><span>Co-fondatrice, Master 2 Biochimie appliquée</span></div>
+      <div class="person"><div class="ini">CB</div><b>Chaima Benotmane</b><span data-i18n="t155">Co-fondatrice, Master 2 Biochimie appliquée</span></div>
+      <div class="person"><div class="ini">SH</div><b>Soundous Hamida</b><span data-i18n="t155">Co-fondatrice, Master 2 Biochimie appliquée</span></div>
     </div>
   </div>
   <div>
-    <h3 style="margin-top:8px">Encadrement scientifique</h3>
+    <h3 style="margin-top:8px" data-i18n="t156">Encadrement scientifique</h3>
     <div class="people">
-      <div class="person"><b>Mme Meryem Ouazouaz</b><span>Encadrante principale</span></div>
-      <div class="person"><b>Mme Souheila Ouanas</b><span>Co-encadrante</span></div>
-      <div class="person"><b>Mme Sarah Rahal</b><span>Co-encadrante, microbiologie</span></div>
-      <div class="person"><b>Incubateur UBMA</b><span>Accompagnement entrepreneurial</span></div>
+      <div class="person"><b>Mme Meryem Ouazouaz</b><span data-i18n="t157">Encadrante principale</span></div>
+      <div class="person"><b>Mme Souheila Ouanas</b><span data-i18n="t158">Co-encadrante</span></div>
+      <div class="person"><b>Mme Sarah Rahal</b><span data-i18n="t159">Co-encadrante, microbiologie</span></div>
+      <div class="person"><b data-i18n="t160">Incubateur UBMA</b><span data-i18n="t161">Accompagnement entrepreneurial</span></div>
     </div>
   </div>
 </div></section>
@@ -431,10 +447,10 @@ footer p{margin:6px 0}
 @media(max-width:700px){footer .wrap{grid-template-columns:1fr}}
 </style>
 <footer><div class="wrap">
-  <div><img src="img/logo.png" alt="NATURAPRES"><p style="margin-top:14px">Nature Meets Science. Conservateur cosmétique végétal en poudre, à base de plantes méditerranéennes.</p></div>
-  <div><h3>Nous trouver</h3><p>Incubateur universitaire<br>Université Badji Mokhtar – Annaba<br>Faculté des Sciences, Département de Biochimie</p></div>
-  <div><h3>Liens</h3><p><a href="#formats">Formats et prix</a></p><p><a href="#fiche">Fiche technique</a></p><p><a href="#commande">Demande de devis</a></p></div>
-</div><p class="copy">© 2026 NATURAPRES · Projet startup UBMA · Ingrédient en cours de validation : les allégations conservatrices seront formulées après le challenge test ISO 11930.</p></footer>
+  <div><img src="img/logo.png" alt="NATURAPRES"><p style="margin-top:14px" data-i18n="t162">Nature Meets Science. Conservateur cosmétique végétal en poudre, à base de plantes méditerranéennes.</p></div>
+  <div><h3 data-i18n="t163">Nous trouver</h3><p data-i18n="t164">Incubateur universitaire<br>Université Badji Mokhtar – Annaba<br>Faculté des Sciences, Département de Biochimie</p></div>
+  <div><h3 data-i18n="t165">Liens</h3><p><a href="#formats" data-i18n="t27">Formats et prix</a></p><p><a href="#fiche" data-i18n="t9">Fiche technique</a></p><p><a href="#commande" data-i18n="t166">Demande de devis</a></p></div>
+</div><p class="copy" data-i18n="t167">© 2026 NATURAPRES · Projet startup UBMA · Ingrédient en cours de validation : les allégations conservatrices seront formulées après le challenge test ISO 11930.</p></footer>
 
 <script>
 {
@@ -461,27 +477,72 @@ footer p{margin:6px 0}
   }
   sv.innerHTML = g;
 
+  // ---- languages ----
+  const I18N = {"t0": ["Product", "المنتج"], "t1": ["Formats &amp; prices", "الأحجام والأسعار"], "t2": ["Science", "البحث العلمي"], "t3": ["Process", "التصنيع"], "t4": ["Team", "الفريق"], "t5": ["My request", "طلبي"], "t6": ["The plant-based cosmetic preservative, in powder form, born in Algeria", "مادة حافظة تجميلية نباتية على شكل مسحوق، وُلدت في الجزائر"], "t7": ["Three Mediterranean plants, <i>Globularia alypum</i>, thyme and rosemary, combined in a fine, standardized powder with dual antioxidant and antimicrobial potential, for manufacturers of creams, gels and lotions.", "ثلاث نباتات متوسطية، التاسلغة <bdi class=\"nowrap\">(<i>Globularia alypum</i>)</bdi> والزعتر وإكليل الجبل، مجتمعة في مسحوق ناعم موحّد المواصفات ذي قدرة مزدوجة مضادة للأكسدة ومضادة للميكروبات، موجّه لمصنّعي الكريمات والجل والغسول."], "t8": ["See the formats", "عرض الأحجام"], "t9": ["Technical data sheet", "البطاقة التقنية"], "t10": ["airtight pouch", "كيس محكم الإغلاق"], "t11": ["reference formulation", "التركيبة المرجعية"], "t12": ["2,200 DA", "2 200 دج"], "t13": ["B2B price, year 1", "سعر المهنيين، السنة الأولى"], "t14": ["40% Globularia alypum<small>polyphenols</small>", "40 % Globularia alypum<small>بوليفينولات</small>"], "t15": ["30% rosemary<small>S. aureus · 22 mm</small>", "30 % إكليل الجبل<small>S. aureus · 22 mm</small>"], "t16": ["30% thyme<small>A. niger · 18 mm</small>", "30 % زعتر<small>A. niger · 18 mm</small>"], "t17": ["One powder, three complementary plants", "مسحوق واحد، ثلاث نباتات متكاملة"], "t18": ["Each plant brings its own phytochemical profile. Tested alone and then in blends, they led to the 40/30/30 reference formulation, chosen for the best balance between antioxidant activity and antimicrobial spectrum.", "تمنح كل نبتة خصائصها الكيميائية النباتية. بعد اختبارها منفردة ثم ممزوجة، أفضت إلى التركيبة المرجعية 40/30/30، التي اختيرت لأنها تحقق أفضل توازن بين النشاط المضاد للأكسدة وطيف النشاط المضاد للميكروبات."], "t19": ["Rich in phenolic compounds and flavonoids: 49.43 mg GAE/g of dry matter.", "غنية بالمركّبات الفينولية والفلافونويدات: 49.43 ملغ مكافئ حمض الغاليك/غ من المادة الجافة."], "t20": ["Thyme, <i>Thymus vulgaris</i> L.", "الزعتر، <bdi><i>Thymus vulgaris</i> L.</bdi>"], "t21": ["Phenolic and terpene constituents; the largest inhibition zone against <i>Aspergillus niger</i>.", "مكوّنات فينولية وتربينية؛ أكبر منطقة تثبيط ضد <i>Aspergillus niger</i>."], "t22": ["Rosemary, <i>Salvia rosmarinus</i>", "إكليل الجبل، <i>Salvia rosmarinus</i>"], "t23": ["Rosmarinic and carnosic acids; the best activity against <i>Staphylococcus aureus</i>.", "حمضا الروزمارينيك والكارنوسيك؛ أفضل نشاط ضد <i>Staphylococcus aureus</i>."], "t24": ["<i>Globularia alypum</i> L.", "<bdi><i>Globularia alypum</i> L.</bdi>"], "t25": ["100 g", "100 غ"], "t26": ["40% <i>Globularia alypum</i> L. · 30% <i>Thymus vulgaris</i> L. · 30% <i>Salvia rosmarinus</i>", "<bdi>40 % <i>Globularia alypum</i> L.</bdi> · <bdi>30 % <i>Thymus vulgaris</i> L.</bdi> · <bdi>30 % <i>Salvia rosmarinus</i></bdi>"], "t27": ["Formats and prices", "الأحجام والأسعار"], "t28": ["Direct sales to laboratories, cosmetic SMEs, natural brands and professional artisans, with nationwide delivery.", "بيع مباشر للمخابر ومؤسسات التجميل الصغيرة والمتوسطة والعلامات الطبيعية والحرفيين المحترفين، مع التوصيل إلى كل الولايات."], "t29": ["Available", "متوفر"], "t30": ["Professional 100 g pouch", "كيس احترافي 100 غ"], "t31": ["2,200 DA <small>/ pouch</small>", "2 200 دج <small>/ الكيس</small>"], "t32": ["Airtight multilayer barrier pouch", "كيس عازل متعدد الطبقات ومحكم الإغلاق"], "t33": ["Technical data sheet and batch certificate", "بطاقة تقنية وشهادة الدفعة"], "t34": ["Store below 25 °C, away from light", "يُحفظ تحت 25 °م، بعيدًا عن الضوء"], "t35": ["Add", "إضافة"], "t36": ["For formulators", "لمطوّري التركيبات"], "t37": ["Trial sample", "عينة تجريبية"], "t38": ["On request", "عند الطلب"], "t39": ["To test incorporation into a cream or gel", "لاختبار دمجه في كريم أو جل"], "t40": ["Technical support from the R&amp;D team", "مرافقة تقنية من فريق البحث والتطوير"], "t41": ["Request a sample", "طلب عينة"], "t42": ["Coming soon", "قريبًا"], "t43": ["Industrial formats, 500 g and 1 kg", "أحجام صناعية 500 غ و1 كغ"], "t44": ["On quotation", "بعرض سعر"], "t45": ["Planned with semi-industrial production", "مبرمجة مع الإنتاج شبه الصناعي"], "t46": ["For high-volume manufacturing units", "لوحدات التصنيع ذات الإنتاج الكبير"], "t47": ["Keep me informed", "أعلموني"], "t48": ["Custom", "حسب الطلب"], "t49": ["Custom formula", "تركيبة مخصّصة"], "t50": ["Proportions adapted to your cosmetic base", "نِسب مكيّفة مع قاعدتك التجميلية"], "t51": ["Developed with our partner laboratories", "تطوير بالتعاون مع مخابرنا الشريكة"], "t52": ["Discuss my project", "مناقشة مشروعي"], "t53": ["Planned price of the 100 g pouch: 2,200 DA in year 1, 2,300 DA in year 2, 2,400 DA in year 3.", "التطور المتوقع لسعر كيس 100 غ: 2 200 دج في السنة الأولى، 2 300 دج في السنة الثانية، 2 400 دج في السنة الثالثة."], "t54": ["Why choose NATURAPRES", "لماذا تختار NATURAPRES"], "t55": ["A local alternative to imported preservatives, paid in dinars, with a scientific team you can reach.", "بديل محلي للمواد الحافظة المستوردة، يُدفع بالدينار، مع فريق علمي في متناولك."], "t56": ["Dual action", "تأثير مزدوج"], "t57": ["Antioxidant and antimicrobial potential in a single ingredient.", "قدرة مضادة للأكسدة ومضادة للميكروبات في مكوّن واحد."], "t58": ["Stable and dry", "ثابت وجاف"], "t59": ["The powder limits water-related degradation and travels easily.", "يحدّ المسحوق من التلف المرتبط بالماء ويسهل نقله."], "t60": ["Easy to dose", "سهل المعايرة"], "t61": ["Weigh it and add it according to the quantities in your formula.", "يُوزن ويُدمج حسب الكميات المحددة في تركيبتك."], "t62": ["Local and traceable", "محلي وقابل للتتبّع"], "t63": ["Identified Algerian plants, numbered and tested batches.", "نباتات جزائرية محدّدة الهوية، ودفعات مرقّمة ومراقَبة."], "t64": ["Criterion", "المعيار"], "t65": ["Synthetic", "الاصطناعية"], "t66": ["Imported natural", "الطبيعية المستوردة"], "t67": ["Artisanal extracts", "المستخلصات الحرفية"], "t68": ["Naturalness", "الطابع الطبيعي"], "t69": ["Synthetic (controversial)", "اصطناعي (مثير للجدل)"], "t70": ["Natural / nature-identical", "طبيعي / مطابق للطبيعي"], "t71": ["Plant-based, not standardized", "نباتي غير موحّد المواصفات"], "t72": ["100% local plant-based", "نباتي محلي 100 %"], "t73": ["Cost and currency", "التكلفة والعملة"], "t74": ["Low (imported)", "منخفضة (مستورد)"], "t75": ["High (foreign currency)", "مرتفعة (بالعملة الصعبة)"], "t76": ["Moderate (local)", "متوسطة (محلي)"], "t77": ["Competitive (in DA)", "تنافسية (بالدينار)"], "t78": ["Stability", "الثبات"], "t79": ["Very high", "عالٍ جدًا"], "t80": ["High", "عالٍ"], "t81": ["Low (water, oxidation)", "ضعيف (الماء، الأكسدة)"], "t82": ["High (dry powder)", "عالٍ (مسحوق جاف)"], "t83": ["No", "لا"], "t84": ["Rarely", "نادرًا"], "t85": ["Variable, not measured", "متغيّر، غير مقاس"], "t86": ["Antioxidant + antimicrobial", "مضاد للأكسدة + مضاد للميكروبات"], "t87": ["Local support", "الدعم المحلي"], "t88": ["Limited", "محدود"], "t89": ["Weak / none", "ضعيف / منعدم"], "t90": ["None", "منعدم"], "t91": ["Direct (UBMA R&amp;D team)", "مباشر (فريق البحث والتطوير بجامعة عنابة)"], "t92": ["The science behind the powder", "العلم وراء المسحوق"], "t93": ["Work carried out at the UBMA Department of Biochemistry: phytochemical screening, polyphenol assay, DPPH test and antimicrobial activity against five reference strains.", "أعمال أُنجزت في قسم الكيمياء الحيوية بجامعة باجي مختار – عنابة: الكشف الكيميائي النباتي، ومعايرة البوليفينولات، واختبار DPPH، والنشاط المضاد للميكروبات على خمس سلالات مرجعية."], "t94": ["Three plants, three complementary profiles", "ثلاث نباتات، ثلاثة ملامح متكاملة"], "t95": ["Inhibition zone diameter (mm) of the extracts against five microorganisms", "قطر مناطق التثبيط (مم) للمستخلصات على خمسة كائنات دقيقة"], "t96": ["<i style=\"background:#9cc56a\"></i>X2 Rosemary", "<i style=\"background:#9cc56a\"></i>X2 إكليل الجبل"], "t97": ["<i style=\"background:#f0c674\"></i>X3 Thyme", "<i style=\"background:#f0c674\"></i>X3 زعتر"], "t98": ["49.43 <small>mg GAE/g DW</small>", "49.43 <small>ملغ م.ح.غ/غ م.ج</small>"], "t99": ["Total polyphenols of <i>Globularia alypum</i> (Folin-Ciocalteu)", "البوليفينولات الكلية في <i>Globularia alypum</i> (طريقة Folin-Ciocalteu)"], "t100": ["0.828 <small>mg/mL</small>", "0.828 <small>ملغ/مل</small>"], "t101": ["DPPH IC50 of the methanolic extract of <i>G. alypum</i>, versus 1.151 mg/mL for the aqueous extract", "التركيز المثبط IC50 في اختبار DPPH للمستخلص الميثانولي لـ <i>G. alypum</i>، مقابل 1.151 ملغ/مل للمستخلص المائي"], "t102": ["<b>40/30/30 formulation</b>Chosen after comparing two blends", "<b>التركيبة 40/30/30</b>اختيرت بعد مقارنة خليطين"], "t103": ["<b>Extract activity</b>Antioxidant and antimicrobial activity measured", "<b>نشاط المستخلصات</b>تم قياس النشاط المضاد للأكسدة والمضاد للميكروبات"], "t104": ["<b>Stability and compatibility</b>Tests in cream, gel and lotion to come", "<b>الثبات والتوافق</b>تجارب في الكريم والجل والغسول قادمة"], "t105": ["<b>ISO 11930 challenge test</b>To be done in an accredited laboratory before any claim", "<b>اختبار التحدي ISO 11930</b>يُجرى في مخبر معتمد قبل أي ادعاء"], "t106": ["From plant to pouch, in ten steps", "من النبتة إلى الكيس، في عشر مراحل"], "t107": ["A controlled pilot process, with batch traceability, control of moisture and particle size, and microbiological testing.", "عملية تجريبية مضبوطة، مع تتبّع الدفعات والتحكم في الرطوبة وحجم الحبيبات والمراقبة الميكروبيولوجية."], "t108": ["Type", "الطبيعة"], "t109": ["100% plant-based cosmetic ingredient with preservative and antioxidant potential", "مكوّن تجميلي نباتي 100 % ذو قدرة حافظة ومضادة للأكسدة"], "t110": ["Composition", "التركيب"], "t111": ["Indicative INCI", "تسمية INCI استرشادية"], "t112": ["Appearance", "المظهر"], "t113": ["Fine, uniform powder, light greenish-brown to beige, light aromatic scent", "مسحوق ناعم متجانس، لونه بين الأخضر البني الفاتح والبيج، برائحة عطرية خفيفة"], "t114": ["Packaging", "التعبئة"], "t115": ["100 g airtight multilayer barrier pouch", "كيس عازل متعدد الطبقات ومحكم الإغلاق سعة 100 غ"], "t116": ["Storage", "التخزين"], "t117": ["Below 25 °C, away from light and moisture", "أقل من 25 °م، بعيدًا عن الضوء والرطوبة"], "t118": ["Batch testing", "المراقبة لكل دفعة"], "t119": ["Moisture, particle size, pH, total polyphenols, microbiology (ISO 17516)", "الرطوبة، حجم الحبيبات، pH، البوليفينولات الكلية، الميكروبيولوجيا (ISO 17516)"], "t120": ["Use", "الاستعمال"], "t121": ["Use level to be set according to your base, with our technical support", "تُحدَّد نسبة الدمج حسب قاعدتك، بمرافقة تقنية منّا"], "t122": ["Who it is for", "لمن هذا المنتج"], "t123": ["Launch priority", "أولوية عند الإطلاق"], "t124": ["Natural brands", "العلامات الطبيعية"], "t125": ["“Clean Beauty” startups that want a plant-based claim, Algerian plants and traceability.", "شركات ناشئة في مجال «Clean Beauty» تبحث عن ادعاء نباتي ونباتات جزائرية وإمكانية التتبّع."], "t126": ["Core target", "الفئة المستهدفة الأساسية"], "t127": ["Cosmetic SMEs", "مؤسسات التجميل الصغيرة والمتوسطة"], "t128": ["Makers of creams, shampoos and lotions looking to replace imports and pay in dinars.", "وحدات إنتاج الكريمات والشامبو والغسول التي تسعى لتعويض الاستيراد والدفع بالدينار."], "t129": ["Specifiers", "جهات موصية"], "t130": ["Formulation laboratories", "مخابر تطوير التركيبات"], "t131": ["R&amp;D teams that ask for data (DPPH, MIC, ISO 11930) and technical data sheets.", "هياكل البحث والتطوير التي تطلب بيانات (DPPH، التركيز المثبط الأدنى، ISO 11930) وبطاقات تقنية."], "t132": ["Quick volume", "مبيعات سريعة"], "t133": ["Professional artisans", "الحرفيون المحترفون"], "t134": ["Licensed soap and natural care workshops: affordable 100 g format and simple dosing.", "ورشات معتمدة لصناعة الصابون ومنتجات العناية الطبيعية: حجم 100 غ في المتناول ومعايرة بسيطة."], "t135": ["Build my quote request", "إعداد طلب عرض السعر"], "t136": ["Add your pouches or a sample request, then leave your details: the team will get back to you with a quote and advice on incorporation.", "أضف الأكياس أو طلب عينة، ثم اترك معلوماتك: سيتواصل معك الفريق بعرض سعر ونصائح حول طريقة الدمج."], "t137": ["Full name", "الاسم واللقب"], "t138": ["Company", "الشركة"], "t139": ["Type of business", "نوع النشاط"], "t140": ["Natural / phytocosmetic brand", "علامة طبيعية / تجميل نباتي"], "t141": ["Cosmetic SME", "مؤسسة تجميل صغيرة أو متوسطة"], "t142": ["Formulation laboratory", "مخبر تطوير التركيبات"], "t143": ["Professional cosmetic artisan", "حرفي تجميل محترف"], "t144": ["Other", "أخرى"], "t145": ["Wilaya (province)", "الولاية"], "t146": ["Email", "البريد الإلكتروني"], "t147": ["Phone", "الهاتف"], "t148": ["Your product or need", "منتجك أو احتياجك"], "t149": ["Send my request", "إرسال طلبي"], "t150": ["Summary", "الملخّص"], "t151": ["Estimated total", "المجموع التقديري"], "t152": ["Year 1 B2B prices; formats on quotation are priced by the team. Demo: no request is sent from this page.", "أسعار المهنيين للسنة الأولى؛ يحدّد الفريق سعر الأحجام التي تُسعَّر بعرض سعر. نسخة تجريبية: لا يُرسَل أي طلب من هذه الصفحة."], "t153": ["A startup born at the university", "مؤسسة ناشئة منبثقة من الجامعة"], "t154": ["NATURAPRES was born at Badji Mokhtar University – Annaba, under the “One Degree – One Startup” programme (Ministerial Order No. 1275), and is growing within the university incubator, next to the biochemistry laboratories.", "وُلدت NATURAPRES في جامعة باجي مختار – عنابة، في إطار برنامج «شهادة جامعية – مؤسسة ناشئة» (القرار الوزاري رقم 1275)، وتنمو داخل حاضنة الجامعة، بجوار مخابر الكيمياء الحيوية."], "t155": ["Co-founder, Master 2 in Applied Biochemistry", "شريكة مؤسِّسة، ماستر 2 كيمياء حيوية تطبيقية"], "t156": ["Scientific supervision", "الإشراف العلمي"], "t157": ["Main supervisor", "المشرفة الرئيسية"], "t158": ["Co-supervisor", "مشرفة مساعدة"], "t159": ["Co-supervisor, microbiology", "مشرفة مساعدة، علم الأحياء الدقيقة"], "t160": ["UBMA incubator", "حاضنة جامعة عنابة"], "t161": ["Entrepreneurship support", "مرافقة في ريادة الأعمال"], "t162": ["Nature Meets Science. Plant-based cosmetic preservative in powder form, made from Mediterranean plants.", "Nature Meets Science. مادة حافظة تجميلية نباتية على شكل مسحوق، أساسها نباتات متوسطية."], "t163": ["Find us", "العنوان"], "t164": ["University incubator<br>Badji Mokhtar University – Annaba<br>Faculty of Sciences, Department of Biochemistry", "حاضنة الجامعة<br>جامعة باجي مختار – عنابة<br>كلية العلوم، قسم الكيمياء الحيوية"], "t165": ["Links", "روابط"], "t166": ["Quote request", "طلب عرض سعر"], "t167": ["© 2026 NATURAPRES · UBMA startup project · Ingredient under validation: preservative claims will only be made after the ISO 11930 challenge test.", "© 2026 NATURAPRES · مشروع مؤسسة ناشئة بجامعة عنابة · مكوّن قيد التحقق: لن تُقدَّم ادعاءات الحفظ إلا بعد اختبار التحدي ISO 11930."]};
+  const IA = {"a0": ["Main navigation", "التنقل الرئيسي"], "a1": ["Composition: 40% Globularia alypum, 30% thyme, 30% rosemary", "التركيبة: 40 % Globularia alypum، 30 % زعتر، 30 % إكليل الجبل"], "a2": ["Globularia alypum, thyme and rosemary in bloom", "Globularia alypum والزعتر وإكليل الجبل مزهرة"], "a3": ["NATURAPRES 100 g pouch", "كيس NATURAPRES سعة 100 غ"], "a4": ["Remove one pouch", "إزالة كيس"], "a5": ["Number of pouches", "عدد الأكياس"], "a6": ["Add one pouch", "إضافة كيس"], "a7": ["Hydroalcoholic extracts X1, X2 and X3", "المستخلصات الهيدروكحولية X1 وX2 وX3"], "a8": ["DPPH test at different concentrations", "اختبار DPPH بتراكيز مختلفة"], "a9": ["NATURAPRES 100 g pouch, front and back", "كيس NATURAPRES سعة 100 غ، الوجه والظهر"], "a10": ["Annaba", "عنابة"], "a11": ["E.g. moisturizing cream emulsion, 20 kg per month", "مثال: كريم مرطّب على شكل مستحلب، 20 كغ شهريًا"]};
+  const L = {
+    fr: {
+      steps: [['Approvisionnement', 'Plantes locales'], ['Identification botanique', 'Traçabilité'], ['Nettoyage et tri', ''], ['Séchage contrôlé', 'Température modérée'], ['Broyage et tamisage', 'Granulométrie homogène'], ['Extraction', 'Aqueuse / hydroalcoolique'], ['Concentration et séchage', 'Évaporateur rotatif'], ['Formulation 40/30/30', 'Homogénéisation'], ['Contrôle qualité', 'pH, humidité, polyphénols'], ['Conditionnement', 'Sachet 100 g, étiquetage']],
+      names: { s100: 'Sachet 100 g', ech: "Échantillon d'essai", ind: 'Formats 500 g / 1 kg (information)', mes: 'Formule personnalisée' },
+      quote: 'Sur devis', rm: 'Retirer', empty: 'Votre demande est vide. Ajoutez un format ci-dessus.',
+      add: 'Ajouter', added: 'Ajouté ✓', cur: 'DA', mm: ' mm', lang: 'Langue',
+      toDark: 'Passer en mode sombre', toLight: 'Passer en mode clair',
+      errName: 'Indiquez votre nom et votre société.', errMail: 'Indiquez une adresse e-mail valide.', errCart: 'Ajoutez au moins un format à votre demande.',
+      okTitle: 'Demande prête.',
+      okMsg: (n, s) => `Merci ${n} : votre demande pour ${s} est récapitulée à droite. Sur le site en ligne, elle serait transmise à l'équipe NATURAPRES, qui répond avec un devis et un conseil d'incorporation. Cette page de démonstration n'envoie rien.`
+    },
+    en: {
+      steps: [['Sourcing', 'Local plants'], ['Botanical identification', 'Traceability'], ['Cleaning and sorting', ''], ['Controlled drying', 'Moderate temperature'], ['Grinding and sieving', 'Uniform particle size'], ['Extraction', 'Aqueous / hydroalcoholic'], ['Concentration and drying', 'Rotary evaporator'], ['40/30/30 formulation', 'Homogenization'], ['Quality control', 'pH, moisture, polyphenols'], ['Packaging', '100 g pouch, labelling']],
+      names: { s100: '100 g pouch', ech: 'Trial sample', ind: '500 g / 1 kg formats (information)', mes: 'Custom formula' },
+      quote: 'On quotation', rm: 'Remove', empty: 'Your request is empty. Add a format above.',
+      add: 'Add', added: 'Added ✓', cur: 'DA', mm: ' mm', lang: 'Language',
+      toDark: 'Switch to dark mode', toLight: 'Switch to light mode',
+      errName: 'Enter your name and company.', errMail: 'Enter a valid email address.', errCart: 'Add at least one format to your request.',
+      okTitle: 'Request ready.',
+      okMsg: (n, s) => `Thank you ${n}: your request for ${s} is shown in the summary. On the live site, it would be sent to the NATURAPRES team, who would reply with a quote and incorporation advice. This demo page does not send anything.`
+    },
+    ar: {
+      steps: [['التموين', 'نباتات محلية'], ['التعريف النباتي', 'التتبّع'], ['التنظيف والفرز', ''], ['تجفيف مضبوط', 'حرارة معتدلة'], ['الطحن والغربلة', 'حبيبات متجانسة'], ['الاستخلاص', 'مائي / هيدروكحولي'], ['التركيز والتجفيف', 'مبخّر دوّار'], ['التركيبة 40/30/30', 'المجانسة'], ['مراقبة الجودة', 'pH، الرطوبة، البوليفينولات'], ['التعبئة', 'كيس 100 غ، الوسم']],
+      names: { s100: 'كيس 100 غ', ech: 'عينة تجريبية', ind: 'أحجام 500 غ / 1 كغ (للاطلاع)', mes: 'تركيبة مخصّصة' },
+      quote: 'بعرض سعر', rm: 'إزالة', empty: 'طلبك فارغ. أضف أحد الأحجام أعلاه.',
+      add: 'إضافة', added: 'تمت الإضافة ✓', cur: 'دج', mm: ' مم', lang: 'اللغة',
+      toDark: 'التبديل إلى الوضع الداكن', toLight: 'التبديل إلى الوضع الفاتح',
+      errName: 'أدخل اسمك واسم شركتك.', errMail: 'أدخل عنوان بريد إلكتروني صحيحًا.', errCart: 'أضف حجمًا واحدًا على الأقل إلى طلبك.',
+      okTitle: 'الطلب جاهز.',
+      okMsg: (n, s) => `شكرًا ${n}: يظهر طلبك الخاص بـ ${s} في الملخّص. في الموقع الفعلي، كان سيُرسَل إلى فريق NATURAPRES الذي يردّ بعرض سعر ونصائح حول الدمج. صفحة العرض هذه لا ترسل شيئًا.`
+    }
+  };
+  let lang = 'fr';
+  const T = k => L[lang][k] ?? L.fr[k];
+  const root = document.documentElement;
+  const tEls = [...document.querySelectorAll('[data-i18n]')].map(e => [e, e.innerHTML]);
+  const aEls = [...document.querySelectorAll('[data-i18n-a]')].map(e => { const [a, k] = e.dataset.i18nA.split(':'); return [e, a, k, e.getAttribute(a)]; });
+
   // ---- DZI chart (HTML bars) ----
   const D = [['Staphylococcus aureus', 12, 22, 13], ['Pseudomonas aeruginosa', 13, 14, 15], ['Escherichia coli', 0, 1.2, 1.2], ['Candida albicans', 16, 15, 15], ['Aspergillus niger', 14, 16, 18]];
   const C = ['#c79bd6', '#9cc56a', '#f0c674'], max = 22;
-  document.getElementById('dzi').innerHTML = D.map(r => `<div class="strain"><em>${r[0]}</em><div class="bars">${[1, 2, 3].map(k => `<div class="bar"><div style="width:${Math.max(r[k] / max * 100, 1.5)}%;background:${C[k - 1]}"></div><span>${r[k] === 0 ? 'R' : String(r[k]).replace('.', ',') + ' mm'}</span></div>`).join('')}</div></div>`).join('');
+  const num = v => lang === 'fr' ? String(v).replace('.', ',') : String(v);
+  const renderChart = () => {
+    document.getElementById('dzi').innerHTML = D.map(r => `<div class="strain"><em>${r[0]}</em><div class="bars">${[1, 2, 3].map(k => `<div class="bar"><div style="width:${Math.max(r[k] / max * 100, 1.5)}%;background:${C[k - 1]}"></div><span>${r[k] === 0 ? 'R' : num(r[k]) + T('mm')}</span></div>`).join('')}</div></div>`).join('');
+  };
 
   // ---- process flow ----
-  const S = [['Approvisionnement', 'Plantes locales'], ['Identification botanique', 'Traçabilité'], ['Nettoyage et tri', ''], ['Séchage contrôlé', 'Température modérée'], ['Broyage et tamisage', 'Granulométrie homogène'], ['Extraction', 'Aqueuse / hydroalcoolique'], ['Concentration et séchage', 'Évaporateur rotatif'], ['Formulation 40/30/30', 'Homogénéisation'], ['Contrôle qualité', 'pH, humidité, polyphénols'], ['Conditionnement', 'Sachet 100 g, étiquetage']];
-  document.getElementById('flow').innerHTML = S.map((s, i) => `<div class="${i >= 5 && i <= 6 ? 'x' : ''}">${s[0]}${s[1] ? `<small>${s[1]}</small>` : ''}</div>`).join('');
+  const renderFlow = () => {
+    document.getElementById('flow').innerHTML = T('steps').map((s, i) => `<div class="${i >= 5 && i <= 6 ? 'x' : ''}">${s[0]}${s[1] ? `<small>${s[1]}</small>` : ''}</div>`).join('');
+  };
 
   // ---- cart ----
-  const NAMES = { s100: 'Sachet 100 g', ech: "Échantillon d'essai", ind: 'Formats 500 g / 1 kg (information)', mes: 'Formule personnalisée' };
   const PRICE = { s100: 2200 };
   let cart = {};
   try { cart = JSON.parse(localStorage.getItem('np-cart') || '{}') || {}; } catch (e) { cart = {}; }
   if (!Object.keys(cart).length) cart = { s100: 5 };
-  const fmt = n => n.toLocaleString('fr-FR').replace(/ | /g, ' ') + ' DA';
+  const fmt = n => (lang === 'en' ? n.toLocaleString('en-US') : n.toLocaleString('fr-FR').replace(/[  ]/g, ' ')) + ' ' + T('cur');
   const save = () => { try { localStorage.setItem('np-cart', JSON.stringify(cart)); } catch (e) {} };
   const render = () => {
     const keys = Object.keys(cart).filter(k => cart[k] > 0);
+    const N = T('names');
     const lines = document.getElementById('lines');
-    lines.innerHTML = keys.length ? keys.map(k => `<div class="line"><b>${NAMES[k]}${k === 's100' ? ' × ' + cart[k] : ''}</b><span>${PRICE[k] ? fmt(PRICE[k] * cart[k]) : 'Sur devis'}</span><button type="button" data-rm="${k}" aria-label="Retirer ${NAMES[k]}">×</button></div>`).join('') : '<p class="empty">Votre demande est vide. Ajoutez un format ci-dessus.</p>';
+    lines.innerHTML = keys.length ? keys.map(k => `<div class="line"><b>${N[k]}${k === 's100' ? ' × ' + cart[k] : ''}</b><span>${PRICE[k] ? fmt(PRICE[k] * cart[k]) : T('quote')}</span><button type="button" data-rm="${k}" aria-label="${T('rm')} ${N[k]}">×</button></div>`).join('') : `<p class="empty">${T('empty')}</p>`;
     const tot = keys.reduce((s, k) => s + (PRICE[k] || 0) * cart[k], 0);
     document.getElementById('tot').textContent = fmt(tot);
     document.getElementById('cartCount').textContent = keys.reduce((s, k) => s + (k === 's100' ? cart[k] : 1), 0);
@@ -491,27 +552,54 @@ footer p{margin:6px 0}
   const clampQ = () => { let v = parseInt(q.value, 10); if (!(v >= 1)) v = 1; if (v > 999) v = 999; q.value = v; return v; };
   document.getElementById('minus').onclick = () => { q.value = Math.max(1, clampQ() - 1); };
   document.getElementById('plus').onclick = () => { q.value = Math.min(999, clampQ() + 1); };
-  document.getElementById('add100').onclick = e => { cart.s100 = clampQ(); render(); e.target.textContent = 'Ajouté ✓'; setTimeout(() => e.target.textContent = 'Ajouter', 1400); };
+  document.getElementById('add100').onclick = e => { cart.s100 = clampQ(); render(); e.target.textContent = T('added'); setTimeout(() => e.target.textContent = T('add'), 1400); };
   document.querySelectorAll('[data-add]').forEach(b => b.onclick = () => { cart[b.dataset.add] = 1; render(); document.getElementById('commande').scrollIntoView(); });
   document.getElementById('lines').onclick = e => { const k = e.target.dataset.rm; if (k) { delete cart[k]; render(); } };
   if (cart.s100) q.value = cart.s100;
-  render();
 
   // ---- form ----
   const form = document.getElementById('form'), err = document.getElementById('err');
   form.addEventListener('submit', e => {
     e.preventDefault();
     const v = id => document.getElementById(id).value.trim();
-    if (!v('f-nom') || !v('f-soc')) { err.textContent = 'Indiquez votre nom et votre société.'; return; }
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('f-mail'))) { err.textContent = 'Indiquez une adresse e-mail valide.'; return; }
-    if (!Object.keys(cart).some(k => cart[k] > 0)) { err.textContent = 'Ajoutez au moins un format à votre demande.'; return; }
+    if (!v('f-nom') || !v('f-soc')) { err.textContent = T('errName'); return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('f-mail'))) { err.textContent = T('errMail'); return; }
+    if (!Object.keys(cart).some(k => cart[k] > 0)) { err.textContent = T('errCart'); return; }
     err.textContent = '';
     const ok = document.createElement('div'); ok.className = 'ok-msg';
-    ok.innerHTML = '<b>Demande prête.</b> ';
-    ok.append(`Merci ${v('f-nom')} : votre demande pour ${v('f-soc')} est récapitulée à droite. Sur le site en ligne, elle serait transmise à l'équipe NATURAPRES, qui répond avec un devis et un conseil d'incorporation. Cette page de démonstration n'envoie rien.`);
+    const b = document.createElement('b'); b.textContent = T('okTitle');
+    ok.append(b, ' ', T('okMsg')(v('f-nom'), v('f-soc')));
     form.querySelector('.ok-msg')?.remove();
     form.append(ok);
   });
+
+  // ---- light / dark ----
+  const themeBtn = document.getElementById('theme');
+  const mq = matchMedia('(prefers-color-scheme: dark)');
+  const MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
+  const SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+  const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : mq.matches;
+  const paintTheme = () => { const d = isDark(); themeBtn.innerHTML = d ? SUN : MOON; themeBtn.setAttribute('aria-label', T(d ? 'toLight' : 'toDark')); themeBtn.title = T(d ? 'toLight' : 'toDark'); };
+  themeBtn.onclick = () => { root.dataset.theme = isDark() ? 'light' : 'dark'; try { localStorage.setItem('np-theme', root.dataset.theme); } catch (e) {} paintTheme(); };
+  mq.addEventListener?.('change', paintTheme);
+
+  // ---- language switch ----
+  const langSel = document.getElementById('lang');
+  const setLang = l => {
+    lang = L[l] ? l : 'fr';
+    const i = lang === 'en' ? 0 : 1;
+    root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    tEls.forEach(([e, fr]) => { e.innerHTML = lang === 'fr' ? fr : (I18N[e.dataset.i18n]?.[i] ?? fr); });
+    aEls.forEach(([e, a, k, fr]) => e.setAttribute(a, lang === 'fr' ? fr : (IA[k]?.[i] ?? fr)));
+    langSel.value = lang; langSel.setAttribute('aria-label', T('lang'));
+    form.querySelector('.ok-msg')?.remove(); err.textContent = '';
+    renderChart(); renderFlow(); render(); paintTheme();
+    try { localStorage.setItem('np-lang', lang); } catch (e) {}
+  };
+  langSel.onchange = () => setLang(langSel.value);
+  let start = 'fr';
+  try { start = new URLSearchParams(location.search).get('lang') || localStorage.getItem('np-lang') || 'fr'; } catch (e) {}
+  setLang(start);
 }
 </script>
 </body>
